@@ -1,0 +1,14 @@
+Day 2
+Team Contribution...
+=> Model UI Created
+=> Dataseet Understand
+=> Analyzed the datasets
+=> While Analying we found the missing values in the dataset
+=> During Cleaning, we are using Python pandas and numpy and we comefront the error called "Missing Values"
+=> we decided to use 5 methods to identify the missing values
+then,compared the above 5 methods to choose which is best and better
+MAE - Average Absoulute Error
+RMSE - Error measure anaylsis larger Error
+=> These above methods tell us which method was best and which has less errors
+
+
