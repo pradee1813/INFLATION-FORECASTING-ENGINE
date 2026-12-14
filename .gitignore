@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# API keys
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated data
+data/raw/
+data/processed/
+data/features/
+
+data/raw/*backup*.csv
