@@ -1,0 +1,20 @@
+# Inflation Forecasting Engine - Python packages
+# Install: pip install -r requirements.txt
+
+# Data and analysis
+pandas==3.0.3
+numpy==2.5.1
+matplotlib==3.11.0
+statsmodels==0.15.0
+
+# Machine learning
+scikit-learn==1.9.1
+xgboost==3.3.0
+joblib==1.6.0
+
+# FRED data download (src/download_fred_data.py, src/update_fred_data.py)
+fredapi
+python-dotenv
+
+# Jupyter notebooks
+ipykernel
