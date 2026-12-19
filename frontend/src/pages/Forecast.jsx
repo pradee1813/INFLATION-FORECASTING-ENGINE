@@ -9,7 +9,11 @@ function Forecast() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/forecast/baseline')
+    fetch('http://127.0.0.1:8000/forecast/baseline', {
+  headers: {
+    Authorization: `Bearer ${sessionStorage.getItem('access_token')}`
+  }
+})
       .then((response) => {
         if (!response.ok) throw new Error('API request failed')
         return response.json()

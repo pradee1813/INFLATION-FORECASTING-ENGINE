@@ -1,8 +1,54 @@
 
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import '../styles/Login.css'
 
 function Signup() {
+  const navigate = useNavigate()
+
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+
+    const form = e.target
+    const full_name = form.fullName.value.trim()
+    const email = form.email.value.trim()
+    const password = form.password.value
+    const confirmPassword = form.confirmPassword.value
+
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ full_name, email, password })
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Registration failed.')
+      }
+
+      navigate('/login')
+    } catch (err) {
+      setError(err.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div className="login-page">
       <div className="login-brand">
@@ -17,18 +63,21 @@ function Signup() {
           <p>Join the Inflation Forecasting Intelligence Platform.</p>
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
           <label>Full Name</label>
           <input
             type="text"
             placeholder="Enter your full name"
+            name="fullName"
             required
+            minLength="2"
           />
 
           <label>Email Address</label>
           <input
             type="email"
             placeholder="Enter your email"
+            name="email"
             required
           />
 
@@ -36,6 +85,7 @@ function Signup() {
           <input
             type="password"
             placeholder="Create a password"
+            name="password"
             minLength="8"
             required
           />
@@ -44,12 +94,19 @@ function Signup() {
           <input
             type="password"
             placeholder="Confirm your password"
+            name="confirmPassword"
             minLength="8"
             required
           />
 
-          <button type="submit" className="login-submit">
-            Create Account →
+          {error && <p style={{ color: '#ff6b6b' }}>{error}</p>}
+
+          <button
+            type="submit"
+            className="login-submit"
+            disabled={loading}
+          >
+            {loading ? 'Creating Account...' : 'Create Account →'}
           </button>
         </form>
 
@@ -62,13 +119,9 @@ function Signup() {
         </p>
 
         <Link to="/" className="back-home">
-          ← Back to Home
+          ← Back to Website
         </Link>
       </div>
-
-      <p className="login-footer">
-        © 2026 Inflation Forecasting Engine · Economic Intelligence Platform
-      </p>
     </div>
   )
 }

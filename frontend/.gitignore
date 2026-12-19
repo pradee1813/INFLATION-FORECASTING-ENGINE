@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local package installation files
+package_test/
+
+# Accidental temporary file
+/df = pd.read_csv(amazon_reviews.csv.txt
