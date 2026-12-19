@@ -18,3 +18,6 @@ python-dotenv
 
 # Jupyter notebooks
 ipykernel
+
+pwdlib[argon2]==0.4.2
+PyJWT==2.15.1

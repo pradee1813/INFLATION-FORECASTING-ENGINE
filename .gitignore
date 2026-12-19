@@ -17,3 +17,13 @@ data/processed/
 data/features/
 
 data/raw/*backup*.csv
+# Authentication database
+*.db
+*.sqlite
+*.sqlite3
+
+# Local package installation files
+package_test/
+
+# Accidental temporary file
+/df = pd.read_csv(amazon_reviews.csv.txt

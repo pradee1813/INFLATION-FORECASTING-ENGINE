@@ -1,8 +1,50 @@
 
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import '../styles/Login.css'
 
 function Login() {
+  const navigate = useNavigate()
+
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+
+    const form = e.target
+    const email = form.email.value.trim()
+    const password = form.password.value
+
+    setLoading(true)
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Login failed.')
+      }
+
+      sessionStorage.setItem('access_token', data.access_token)
+      sessionStorage.setItem('user', JSON.stringify(data.user))
+
+      navigate('/dashboard')
+    } catch (err) {
+      setError(err.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div className="login-page">
       <div className="login-brand">
@@ -17,10 +59,11 @@ function Login() {
           <p>Access your inflation intelligence dashboard.</p>
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
           <label>Email address</label>
           <input
             type="email"
+            name="email"
             placeholder="Enter your email"
             required
           />
@@ -28,6 +71,7 @@ function Login() {
           <label>Password</label>
           <input
             type="password"
+            name="password"
             placeholder="Enter your password"
             required
           />
@@ -40,8 +84,14 @@ function Login() {
             <a href="#forgot">Forgot password?</a>
           </div>
 
-          <button type="submit" className="login-submit">
-            Sign In <span>→</span>
+          {error && <p style={{ color: '#ff6b6b' }}>{error}</p>}
+
+          <button
+            type="submit"
+            className="login-submit"
+            disabled={loading}
+          >
+            {loading ? 'Signing In...' : 'Sign In →'}
           </button>
         </form>
 
@@ -53,12 +103,10 @@ function Login() {
           Don't have an account? <Link to="/signup">Create account</Link>
         </p>
 
-        <Link to="/" className="back-home">← Back to Home</Link>
+        <Link to="/" className="back-home">
+          ← Back to Website
+        </Link>
       </div>
-
-      <p className="login-footer">
-        © 2026 Inflation Forecasting Engine · Economic Intelligence Platform
-      </p>
     </div>
   )
 }

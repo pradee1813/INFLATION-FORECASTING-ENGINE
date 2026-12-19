@@ -37,8 +37,13 @@ function Scenario() {
     const fetchBaseline = async () => {
       try {
         const response = await fetch(
-          'http://127.0.0.1:8000/forecast/baseline'
-        )
+  'http://127.0.0.1:8000/forecast/baseline',
+  {
+    headers: {
+      Authorization: `Bearer ${sessionStorage.getItem('access_token')}`
+    }
+  }
+)
 
         if (!response.ok) {
           throw new Error('Unable to load baseline forecast.')
@@ -79,26 +84,27 @@ function Scenario() {
     setResults(null)
 
     try {
-      const response = await fetch(
-        'http://127.0.0.1:8000/scenario/simulate',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(values),
-        }
-      )
+  const response = await fetch(
+    'http://127.0.0.1:8000/scenario/simulate',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${sessionStorage.getItem('access_token')}`
+      },
+      body: JSON.stringify(values),
+    }
+  )
 
-      const data = await response.json()
+  const data = await response.json()
 
-      if (!response.ok) {
-        throw new Error(
-          data.detail || 'Unable to run scenario simulation.'
-        )
-      }
+  if (!response.ok) {
+    throw new Error(
+      data.detail || 'Unable to run scenario simulation.'
+    )
+  }
 
-      setResults(data)
+  setResults(data)
     } catch (err) {
       setError(
         err.message || 'Backend connection failed. Please try again.'

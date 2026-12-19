@@ -1,0 +1,399 @@
+/* Risk Analysis Page */
+
+.risk-page {
+  min-height: 100vh;
+  background: #07111f;
+  color: #f4f7fc;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.risk-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 42px;
+}
+
+.risk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.risk-eyebrow {
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.risk-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.risk-description {
+  color: #91a3b9;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.risk-date {
+  color: #9aabc0;
+  font-size: 13px;
+  background: #102137;
+  border: 1px solid #203750;
+  padding: 11px 16px;
+  border-radius: 9px;
+}
+
+.risk-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.risk-card {
+  background: #0d1b2d;
+  border: 1px solid #20334a;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.risk-card-label {
+  color: #91a3b9;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.risk-card-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: #f4f7fc;
+}
+
+.risk-card-subtitle {
+  color: #8498b0;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.risk-level {
+  display: inline-block;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.risk-level.high {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fb7777;
+}
+
+.risk-level.moderate {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.risk-level.low {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.risk-section {
+  background: #0d1b2d;
+  border: 1px solid #20334a;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.risk-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.risk-section-description {
+  color: #91a3b9;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.risk-indicator {
+  margin-bottom: 23px;
+}
+
+.risk-indicator:last-child {
+  margin-bottom: 0;
+}
+
+.risk-indicator-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.risk-indicator-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.risk-indicator-value {
+  color: #c3d3e5;
+  font-size: 13px;
+}
+
+.risk-progress-track {
+  width: 100%;
+  height: 9px;
+  background: #1b3048;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.risk-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.8s ease, background 0.4s ease;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+  animation: riskBarLoad 1s ease;
+}
+
+@keyframes riskBarLoad {
+  from {
+    width: 0;
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.risk-indicator {
+  background: #102137;
+  border: 1px solid #203750;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.risk-indicator:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.risk-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #1b3048;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.risk-indicator-status {
+  display: inline-block;
+  color: #91a3b9;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.risk-context-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.risk-context-item {
+  background: #102137;
+  border: 1px solid #203750;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.risk-context-name {
+  color: #91a3b9;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.risk-context-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.risk-context-percentile {
+  color: #38bdf8;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.risk-forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.risk-forecast-item {
+  background: #102137;
+  border: 1px solid #203750;
+  padding: 20px;
+  border-radius: 11px;
+}
+
+.risk-forecast-horizon {
+  color: #91a3b9;
+  font-size: 13px;
+}
+
+.risk-forecast-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin: 10px 0;
+}
+
+.risk-forecast-model {
+  color: #9aabc0;
+  font-size: 12px;
+}
+
+.risk-methodology {
+  background: rgba(14, 165, 233, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  padding: 19px;
+  color: #b6c7d9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.risk-methodology strong {
+  color: #e5f3ff;
+}
+
+.risk-message {
+  background: #0d1b2d;
+  border: 1px solid #20334a;
+  border-radius: 12px;
+  padding: 22px;
+  color: #b6c7d9;
+  margin-bottom: 20px;
+}
+
+.risk-error {
+  color: #fb7777;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+@media (max-width: 900px) {
+  .risk-main {
+    padding: 28px 22px;
+  }
+
+  .risk-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .risk-context-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .risk-main {
+    padding: 22px 15px;
+  }
+
+  .risk-summary-grid,
+  .risk-context-grid,
+  .risk-forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-title {
+    font-size: 25px;
+  }
+
+  .risk-section {
+    padding: 18px;
+  }
+}
+
+/* Circular Gauge */
+
+.risk-gauge-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.risk-gauge {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 0.4s ease;
+}
+
+.risk-gauge-inner {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: #0d1b2d;
+  border: 1px solid #20334a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.risk-gauge-value {
+  font-size: 25px;
+  font-weight: 800;
+  color: #f4f7fc;
+}
+
+.risk-gauge-label {
+  font-size: 11px;
+  color: #91a3b9;
+  margin-top: 5px;
+  text-align: center;
+}
+
+.risk-card {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.risk-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+@media (max-width: 600px) {
+  .risk-gauge {
+    width: 140px;
+    height: 140px;
+  }
+
+  .risk-gauge-inner {
+    width: 112px;
+    height: 112px;
+  }
+}
