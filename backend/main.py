@@ -10,6 +10,7 @@ from backend.dashboard_chart_service import (
     get_dashboard_chart_data,
     get_economic_indicators_data
 )
+from backend.overview_service import get_economic_overview
 from pydantic import BaseModel, Field
 
 from backend.auth_service import (
@@ -97,6 +98,10 @@ def dashboard_charts():
 @app.get("/dashboard/economic-indicators", dependencies=[Depends(verify_user)])
 def dashboard_economic_indicators():
     return get_economic_indicators_data()
+
+@app.get("/dashboard/overview", dependencies=[Depends(verify_user)])
+def dashboard_overview(start_year: int = 2016, end_year: int = 2026):
+    return get_economic_overview(start_year, end_year)
 
 # USER REGISTRATION
 @app.post("/auth/register")

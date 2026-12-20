@@ -9,6 +9,7 @@ import Scenario from './pages/Scenario'
 import ExplainableAI from './pages/ExplainableAI'
 import RiskAnalysis from './pages/RiskAnalysis'
 import ModelPerformance from './pages/ModelPerformance'
+import EconomicOverview from './pages/EconomicOverview'
 import ProtectedRoute from './ProtectedRoute'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
       <Route path="/explainable-ai" element={<ProtectedRoute><ExplainableAI /></ProtectedRoute>} />
       <Route path="/risk-analysis" element={<ProtectedRoute><RiskAnalysis /></ProtectedRoute>} />
       <Route path="/model-performance" element={<ProtectedRoute><ModelPerformance /></ProtectedRoute>} />
+      <Route path="/economic-overview" element={<ProtectedRoute><EconomicOverview /></ProtectedRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
