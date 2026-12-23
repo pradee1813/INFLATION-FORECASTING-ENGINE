@@ -264,6 +264,10 @@ const handleLogout = () => {
             ▥ Model Performance
           </Link>
 
+          <Link to="/economic-overview" className="sidebar-link">
+            ◉ Economic Overview
+          </Link>
+
         </nav>
 
         <div className="sidebar-bottom">
